@@ -1,0 +1,1 @@
+function e(e){return e?.isConnected&&e!==document.body&&(e.checkVisibility?.()??!0)?e:document.querySelector(`button[data-menu]`)}function t(t){e(t)?.focus({preventScroll:!0})}export{e as n,t};

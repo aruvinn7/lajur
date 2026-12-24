@@ -1,0 +1,1 @@
+var e={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,PageDown:10,PageUp:-10};function t(t,n,r){return r===0?null:t===`Home`?0:t===`End`?r-1:t in e?Math.min(r-1,Math.max(0,n+e[t])):null}export{t};
