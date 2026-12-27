@@ -16,24 +16,26 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>lajur. — simulasi gudang 3D</title>
-    <script type="module" crossorigin src="./assets/index-PfR82oFb.js"></script>
+    <script type="module" crossorigin src="./assets/index-CyTpoyL8.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="./assets/react-B434TPA1.js">
     <link rel="modulepreload" crossorigin href="./assets/simulation_config-CmSsRdSQ.js">
     <link rel="modulepreload" crossorigin href="./assets/styles-B0K_Wygq.js">
     <link rel="modulepreload" crossorigin href="./assets/dims-D-5S8v7b.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B98Nao3_.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C-kguzSM.css">
     <link rel="preload" as="font" type="font/woff2" href="./assets/inter-latin-wght-normal-B-_oQOMI.woff2" crossorigin="">
     <link rel="preload" as="font" type="font/woff2" href="./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2" crossorigin="">
     <link rel="preload" as="font" type="font/woff2" href="./assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2" crossorigin="">
   </head>
   <body>
+    <!-- Foto gudang dari sudut kamera pembuka: tampil sejak awal, 3D muncul tepat di atasnya (src/ui/FotoGudang.tsx) -->
+    <div class="pointer-events-none absolute inset-0 overflow-clip">
+      <img id="foto-awal" hidden src="./gudang-1600.webp" srcset="gudang-1080.webp 1080w, gudang-1600.webp 1600w, gudang-2400.webp 2400w" sizes="(max-width: 767px) 148vw, 95vw" alt="" fetchpriority="high" decoding="sync" draggable="false" class="absolute max-w-none transition-opacity duration-[400ms] ease-out motion-reduce:transition-none" />
+    </div>
+    <script>(function(){var e=[60,54,60],t={left:0,right:0,top:0,bottom:0},[n,r,i]=e,a=r/Math.hypot(n,r,i),o=Math.hypot(n,i)/Math.hypot(n,r,i),s=(e,t)=>(e-t)*Math.SQRT1_2,c=(e,t,n)=>t*o-(e+n)*Math.SQRT1_2*a,l=(e,t,n)=>[s(e,n),-c(e,t,n)],u=e=>e.flatMap(e=>e.x.flatMap(t=>e.z.flatMap(n=>[0,e.h].map(e=>l(t,e,n)))));function d(...e){let t=u(e),n=t.map(([e])=>e),r=t.map(([,e])=>e),[i,a]=[Math.min(...n),Math.min(...r)];return{x:i,y:a,width:Math.max(...n)-i,height:Math.max(...r)-a}}function f(e,t,n,r,i=24){let a=d(...e),o=(e,t)=>Math.max(e-t-2*i,1);return Math.min(o(t,r.left+r.right)/a.width,o(n,r.top+r.bottom)/a.height)}function p(e,t,n,r,i){let a=d(e),o=a.width*t,s=a.height*t;return{place:{left:i.left+(n-i.left-i.right-o)/2,top:i.top+(r-i.top-i.bottom-s)/2,width:o,height:s},viewBox:a}}var m={0:{x:[0,80],z:[0,40],h:4.6},1:{x:[-6,19],z:[17.5,38.5],h:5},2:{x:[18,62],z:[5,35],h:7.5},3:{x:[18,80],z:[5,35],h:10.5},4:{x:[36,80],z:[6,34],h:7.5},5:{x:[60,80],z:[6,34],h:4},6:{x:[62,96],z:[4,36],h:4.5}},h={"1-dekat":{x:[4.75,13.75],z:[16.5,23.5],h:2},"5-dekat":{x:[68.5,77.5],z:[16.5,23.5],h:2}},g={x:[-14,80],z:[0,40],h:4.6},_=e=>e===0?g:typeof e==`number`?m[e]:h[e];function v(e,t){return e===0&&t<768?{box:m[0],padding:8}:{box:_(e),padding:24}}function y(e,t,n,r,i=v(e,t)){let{box:a,padding:o}=i,s=f([a],t,n,r,o);return Math.min(Math.max(s,typeof e==`number`?0:60),90)}var b=500,x=1024,S=1.4;function C(e,t){return t<b&&e<x&&e>=t*S?`samping`:e<768?`lembar`:`lebar`}var w=e=>Math.min(360,Math.max(272,Math.round(e*.44))),T=16,E=54,D=60,O=52,k=44,A=224,j=.55,M=(e,t)=>C(e,t)===`lembar`&&t<500?`peek`:`half`,N=e=>e>=1536?440:e>=1280?400:360;function P(e,t){return e===`peek`?D:Math.round(e===`full`?t*.85:Math.max(t*.33,Math.min(A,t*.6)))}var F={x:-53,y:-14,width:131,height:73},I=`foto-awal`,L=function(e,n,r=`half`){let i=C(e,n);if(i===`lebar`)return{...t,left:T+N(e)+T/2};if(i===`samping`)return r===`peek`?{...t,top:O,bottom:k}:{...t,left:T+w(e)+T/2};let a=P(r===`full`?`half`:r,n),o=Math.min(1,j*n/(E+a));return{...t,top:Math.floor(E*o),bottom:Math.floor(a*o)}};function R(e,t,n){return n===`lembar`?{...e,top:e.top+Math.max(0,t.atas-10),bottom:e.bottom+t.bawah}:n===`samping`&&e.left>0?{...e,left:e.left+Math.max(0,t.kiri-8)}:e}function z(){if(typeof document>`u`)return{atas:0,bawah:0,kiri:0};let e=getComputedStyle(document.documentElement),t=t=>parseFloat(e.getPropertyValue(t))||0;return{atas:t(`--aman-atas`),bawah:t(`--aman-bawah`),kiri:t(`--aman-kiri`)}}var B=(e,t,n)=>R(L(e,t,n),z(),C(e,t));function V({width:e,height:t,insets:n}){let r=v(0,e),i=y(0,e,t,n,r),{place:a,viewBox:o}=p(r.box,i,e,t,n);return{left:a.left+(F.x-o.x)*i,top:a.top+(F.y-o.y)*i,width:F.width*i,height:F.height*i}}var H=document.getElementById(I);if(H&&!location.search){let{innerWidth:e,innerHeight:t}=window;for(let[n,r]of Object.entries(V({width:e,height:t,insets:B(e,t,M(e,t))})))H.style.setProperty(n,`${r}px`);H.hidden=!1}})();</script>
     <div id="root">
       <!-- Tergambar sebelum skrip jalan; markupnya sama dengan yang dipasang React, jadi tidak ada geseran -->
       <main class="relative h-full overflow-clip">
-        <p role="status" class="pointer-events-none absolute inset-x-0 bottom-12 mx-auto w-fit rounded-full border border-hairline bg-white px-4 py-2 text-sm text-muted shadow-sm">
-          Menyiapkan 1.200 posisi rak…
-        </p>
         <header class="pointer-events-auto absolute top-[max(1rem,var(--aman-atas))] max-md:top-[max(0.625rem,var(--aman-atas))] left-[max(1rem,var(--aman-kiri))] max-md:left-[max(0.75rem,var(--aman-kiri))] z-20 flex h-14 max-md:h-10 samping:h-10 items-center gap-3 rounded-full border border-hairline bg-white pr-1.5 pl-5 shadow-sm max-md:right-[max(0.75rem,var(--aman-kanan))] samping:top-[max(0.5rem,var(--aman-atas))] samping:right-[max(0.5rem,var(--aman-kanan))] samping:left-(--kiri) samping:gap-1 samping:pr-1 samping:pl-3.5">
           <h1 class="font-display text-2xl max-md:text-lg samping:text-lg font-extrabold tracking-tight">
             lajur<span class="text-cobalt">.</span>
@@ -45,5 +47,6 @@
         </header>
       </main>
     </div>
+    <template id="berkas-3d"><link rel="prefetch" as="script" href="./assets/Stage-2-n76Awv.js" crossorigin><link rel="prefetch" as="script" href="./assets/three-TDrtJP--.js" crossorigin><link rel="prefetch" as="script" href="./assets/overflow-wFhbn9K3.js" crossorigin><link rel="prefetch" as="script" href="./assets/inspect-_EFbjJ5y.js" crossorigin><link rel="prefetch" as="script" href="./assets/inspect.id-Caw8PMpr.js" crossorigin><link rel="prefetch" as="script" href="./assets/shortage-t1YXroqU.js" crossorigin><link rel="prefetch" as="script" href="./assets/outcome-p4Sdx9gf.js" crossorigin></template>
   </body>
 </html>
